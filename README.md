@@ -22,11 +22,9 @@ A desktop app for tracking plant growth and care. Add plants, record dated obser
 
 ### 1. Clone the repository
 
-Replace `<your-repository-url>` with your GitHub repository URL:
-
 ```bash
-git clone <your-repository-url>
-cd <repository-directory>
+git clone https://github.com/your-username/plant-monitor.git
+cd plant-monitor
 ```
 
 Replace `<repository-directory>` with the folder name created by `git clone`.
