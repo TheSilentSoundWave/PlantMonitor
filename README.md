@@ -151,4 +151,4 @@ The database is created relative to the terminal's current working directory. Ru
 
 ## License
 
-No license is specified yet. Add a `LICENSE` file before distributing the project or accepting contributions. Without a license, other people generally do not have permission to reuse, modify, or distribute the code.
+MIT, see the 'LICENSE' file
