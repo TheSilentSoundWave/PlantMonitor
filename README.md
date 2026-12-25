@@ -27,8 +27,6 @@ git clone https://github.com/your-username/plant-monitor.git
 cd plant-monitor
 ```
 
-Replace `<repository-directory>` with the folder name created by `git clone`.
-
 Alternatively, download the repository from GitHub and open its folder in a terminal.
 
 ### 2. Create a virtual environment
