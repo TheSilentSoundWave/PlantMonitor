@@ -221,10 +221,10 @@ HISTORY_COLUMNS = (
     ("soil_ph", "Soil pH"), ("soil_ec", "Soil EC (mS/cm)"),
     ("soil_moisture", "Soil moisture"),
     ("watered", "Watered"), ("water_liters", "Water (L)"),
-    ("fertilizer_type", "Fertilizer Type"),
-    ("fertilizer_amount", "Fertilizer Amount"),
     ("fertilized", "Fertilized"),
     ("fertilizer_product", "Fertilizer product"),
+    ("fertilizer_type", "Fertilizer Type"),
+    ("fertilizer_amount", "Fertilizer Amount"),
     ("fertilizer_unit", "Fertilizer Unit"),
     ("photo_path", "Photo"),
 )
