@@ -1,144 +1,108 @@
 # Plant Monitor
 
-A desktop app for tracking plant growth, care, photos, and harvests. Built with Python, PyQt5, Matplotlib, and SQLite. Data is stored locally alongside the application.
+A local desktop application for recording plant growth, soil conditions, watering, fertilization, photos and harvests. Built with **Python**, **PyQt5**, **Matplotlib** and **SQLite**. No account or cloud service is required.
 
 ## Features
 
-- Add, select, and delete plant profiles
-- Record dated plant logs with leaf, flower, and fruit counts
-- Record disease, pest, or other issue status
-- Track pot-size changes
-- Mark watering and fertilizing events
-- Attach a photo to each log entry
-- View, edit, and delete log entries
-- View a growth chart with:
-  - Leaves, flowers, and fruits on the left axis
-  - Disease/pest/issue status on the right axis
-  - Background color bands indicating pot size
-- Record harvest amount and weight in grams
-- Calculate total harvested amount and weight, plus average, median, and sample standard deviation of weight per fruit by harvest entry
-- Export a plant's logs to CSV
-- Create a database backup using SQLite's backup API
+- Manage plant profiles and dated observation logs; edit or delete historical entries.
+- Record leaves, flowers, growing fruits, health/pest issues and pot size.
+- Track potting mix, soil pH, soil EC (mS/cm), and qualitative moisture (Very dry to Very wet).
+- Record watering (liters) and fertilizer type, amount, unit and product. Fertilizer-product entry is enabled only when **Fertilized** is checked.
+- Record harvest counts and total weights, or enter **individual fruit weights** to calculate both automatically.
+- Review cumulative harvest counts, harvested weight and recorded water volume per plant.
+- View harvest statistics: weighted mean per fruit, statistics across harvest-entry means, and individual-fruit median/standard deviation when individual measurements exist.
+- Use interactive grouped-bar growth charts with selectable measurements, date ranges, separate axes for different units, and pot-size background shading. Refresh from the currently selected plant without closing the chart.
+- Export plotted data to CSV and charts to PNG, SVG or PDF.
+- Export logs from **selected plants and an inclusive date range** to CSV.
+- Manage potting-mix and fertilizer-product catalogs; import/export catalog JSON and optionally update historical names when renaming.
+- Attach photos, create SQLite database backups, and use contextual tooltips and the non-blocking Help window.
 
 ## Requirements
 
-- Python 3.8 or newer
-- PyQt5
-- Matplotlib
+- **Python 3.9 or newer** (the code uses `Path.is_relative_to`, introduced in Python 3.9).
+- **PyQt5** and **Matplotlib** with a Qt-compatible backend.
+- SQLite is included with standard Python distributions.
+
 
 ## Installation
 
-### 1. Clone the repository
+1. Clone your own GitHub repository, or download its files.
 
-```bash
-git clone https://github.com/your-username/plant-monitor.git
-cd plant-monitor
-```
+   ```bash
+   git clone https://github.com/TheSilentSoundWave/PlantMonitor.git
+   cd PlantMonitor
+   ```
 
-Alternatively, download the repository from GitHub and open its folder in a terminal.
+2. Create and activate a virtual environment:
 
-### 2. Create and activate a virtual environment
+   **Windows PowerShell**
+   ```powershell
+   py -3 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
 
-**Windows PowerShell:**
+   **macOS/Linux**
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
 
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-```
+3. Install dependencies:
 
-If PowerShell blocks activation, use Command Prompt:
+   ```bash
+   python -m pip install PyQt5 matplotlib
+   ```
 
-```bat
-.venv\Scripts\activate.bat
-```
+4. Run:
 
-**macOS or Linux:**
+   ```bash
+   python plant_monitor.py
+   ```
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
 
-When activated, your terminal prompt will usually show `(.venv)`.
+## Quick start
 
-### 3. Install dependencies
+1. Click **Add Plant**, then select it from the Plant dropdown.
+2. Set the entry date and record the measurements you have available.
+3. Check **Watered** or **Fertilized** to enable the associated care inputs.
+4. For harvests, enter the count and total weight, or enable individual fruit weights and enter one weight per fruit.
+5. Optionally attach a photo and click **Save Plant Log**.
+6. Use the history table to **Edit**, **Delete**, or open a photo.
+7. Use **Growth Chart**, **Harvest Statistics**, **Export CSV**, or **Help** as needed.
 
-```bash
-python -m pip install PyQt5 matplotlib
-```
+See [USER_MANUAL.md](USER_MANUAL.md) for detailed instructions, data definitions, export behavior and troubleshooting.
 
-## Run the App
+## Local data and backups
 
-From the project folder, with the virtual environment activated:
-
-```bash
-python plant_monitor.py
-```
-
-## How to Use
-
-1. Select **Add Plant** and enter a plant name.
-2. Select a plant from the **Plant** menu.
-3. Choose a date and enter the observation details.
-4. Enter a pot size when it changes; leave the field blank when it has not changed.
-5. Mark **Watered** or **Fertilized** if either happened on that date.
-6. To record a harvest, enter the amount harvested and the harvest weight in grams.
-7. Optionally choose a photo for the log entry.
-8. Select **Save Plant Log**.
-
-Use the history table to open a photo, edit an entry, or delete it. **Growth Chart** displays growth counts, issue status, and pot-size periods. **Harvest Statistics** summarizes harvest records. **Export CSV** exports the selected plant's logs, and **Backup Database** saves a snapshot of the SQLite database.
-
-Harvest statistics use logs that have both a positive harvest amount and a recorded weight. The per-fruit average, median, and sample standard deviation are calculated from each qualifying log's harvest weight ÷ amount harvested. They describe variation across logged harvest entries, not measurements of individually weighed fruits.
-
-## Data and Backups
-
-The app creates `plant_monitor.db` and a `photos/` folder in the same directory as `plant_monitor.py`. The database stores plant profiles and logs. Photos are copied into subfolders under `photos/`, and their relative paths are saved with the corresponding logs.
-
-The database backup feature saves a snapshot of `plant_monitor.db`; it does not include the photos folder. To preserve attached photos too, back up the `photos/` folder separately.
-
-The app adds missing database columns when opened with a database from an earlier version. To start over, close the app and rename or remove `plant_monitor.db`. This permanently removes the records in that database. Remove or back up `photos/` separately if you also want to clear or preserve the images.
-
-## Project Files
+The application creates the following next to `plant_monitor.py`:
 
 ```text
 plant-monitor/
 ├── plant_monitor.py
 ├── README.md
-├── plant_monitor.db    # created when the app runs
-└── photos/             # created when the app runs; contains attached photos
+├── USER_MANUAL.md
+├── plant_monitor.db       # created on first run; private data
+└── photos/                # created on first run; private attachments
 ```
 
-A `.venv/` folder is also created during setup and normally should not be committed to GitHub.
+- `plant_monitor.db` contains plant profiles, logs, material catalogs and individual fruit weights (stored as JSON text in SQLite).
+- Photos are stored separately under `photos/`; the database references their paths.
+- **Backup Database** saves a copy of the SQLite database, **not** the photo files. Back up `photos/` separately.
+- The app adds missing columns when opening an older database. **Back up your existing database and photos before upgrading.**
+- Data stays local; there is no automatic device synchronization.
+
 
 ## Troubleshooting
 
-### `ModuleNotFoundError: No module named 'PyQt5'` or `No module named 'matplotlib'`
-
-Activate the virtual environment, then install the dependencies:
-
-```bash
-python -m pip install PyQt5 matplotlib
-```
-
-### The app does not start
-
-Check that you are in the project folder, the virtual environment is activated, and you are using the correct Python filename:
-
-```bash
-python plant_monitor.py
-```
-
-### A photo is missing
-
-The database stores photo paths, while the image files are stored separately in `photos/`. If you moved or restored the database, also restore the matching `photos/` folder.
+- **Missing PyQt5/Matplotlib:** activate the virtual environment and rerun `python -m pip install PyQt5 matplotlib`.
+- **No GUI appears:** check that Python is running in a desktop environment with Qt support.
+- **Missing photos after restoring a backup:** restore the matching `photos/` directory too.
+- **Old database:** back it up first; schema changes are applied at startup.
+- **Charts appear outdated:** choose the desired plant in the main window and click **Update data** in the chart.
 
 ## Limitations
 
-- Observations, care events, and harvest information are entered manually.
-- The app does not identify plants or diagnose disease.
-- Pot-size color bands represent the recorded pot-size periods; pot-size entries should use consistent units to make comparisons meaningful.
-- Harvest weight is entered in grams.
-- Data is stored locally; the app does not synchronize it across devices.
+Measurements are manually entered. The app does not diagnose disease or infer ideal pH/EC values. Soil EC interpretation depends on measurement method. Multi-axis plots use independent scales and should not be read as directly comparable magnitudes. Individual-fruit median and standard deviation are based only on individually recorded fruit weights; aggregate harvest entries cannot recover individual variation.
 
 ## License
 
